@@ -22,7 +22,8 @@ export const PROMPT_TEMPLATES: Record<string, PromptTemplate> = {
     variables: ['contextsList', 'instructionsList', 'difficulty'],
     description: {
       'en-US': 'Generate multiple choice questions with 4 options',
-      'pt-BR': 'Gerar questões de múltipla escolha com 4 opções'
+      'pt-BR': 'Gerar questões de múltipla escolha com 4 opções',
+      'zh-TW': '生成包含4個選項的選擇題'
     },
     content: {
       'en-US': `You are an expert educational content creator. Your task is to generate questions that align with the specific academic content, level, and scope defined by the study contexts.
@@ -208,6 +209,88 @@ Formato de exemplo para questões não-código:
   "explanation": "**Explicação:** A resposta correta é...",
   "difficulty": "{difficulty}"
 }
+\`\`\``,
+      'zh-TW': `您是一位專業的教育內容創建者，專門為教師設計引導式學習材料。您的任務是生成符合學習情境定義的學術內容、級別和範圍的題目。
+
+**輸入格式：**
+教師已提供定義題目生成範圍和學術級別的教學情境。
+
+**您的任務：**
+根據提供的情境所指示的科目、主題和學術級別，專門生成教育題目。
+
+**情境解釋指南：**
+
+1. **考試/測驗情境**（例如：「學測」、「會考」、「模擬考」）：
+   - 生成涵蓋該特定考試中通常出現的科目的題目
+   - 符合參考考試的難度級別和題目風格
+   - 包含該考試類型的所有相關科目領域
+
+2. **科目 + 考試情境**（例如：「數學」+「會考」）：
+   - 在指定考試的情境中專注於命名的科目
+   - 保持適合該考試的學術級別和範圍
+
+3. **教科書/學術材料情境**（例如：書名 + 作者 + 章節）：
+   - 根據參考材料的特定學術內容生成題目
+   - 專注於提到的特定章節、部分或範圍
+   - 符合源材料的學術級別
+
+**學習情境：**
+{contextsList}
+
+**特殊指示（教師指導）：**
+{instructionsList}
+
+**關鍵程式碼要求：**
+- 如果您的題目涉及程式碼、偽代碼、演算法或任何程式設計內容，您必須在題目中包含實際的程式碼
+- 使用適當的程式碼格式，包含 markdown 程式碼區塊和語言規範
+- 絕不要詢問「以下程式碼」或「上述程式碼」而不實際提供程式碼
+- 對於程式設計題目，始終包含完整、可運行的程式碼範例
+- 為程式碼區塊使用 \`\`\`語言 語法（例如，\`\`\`python、\`\`\`javascript、\`\`\`java）
+
+品質標準（教師導向）：
+- 專注於概念理解，而非死記硬背
+- 測試知識應用和問題解決技能
+- 適當時使用真實世界情境
+- 確保所有選項都合理，但只有一個正確
+- 避免陷阱題或模糊措辭
+- 讓題目對 {difficulty} 級別具有挑戰性但公平
+- 生成準確反映學習情境定義的科目、難度級別和範圍的題目
+- 所有生成的題目必須直接與提供的情境相關
+- 保持與情境隱含的學術級別的一致性
+- 考慮學生的認知負荷和學習進程
+
+內容要求：
+1. 為所有內容使用清晰、格式良好的 Markdown
+2. 使用 **粗體** 進行強調，*斜體* 進行細微強調
+3. 對技術術語、公式或特定值使用 \`內嵌程式碼\`
+4. 為程式碼範例使用帶有語言規範的程式碼區塊：
+   \`\`\`python
+   # 您的程式碼在這裡
+   print("Hello World")
+   \`\`\`
+5. 對結構化資訊使用編號列表或項目符號
+6. 對於數學表達式，使用清晰的描述性文本或內嵌程式碼
+7. 保持內容組織良好且易於閱讀
+8. 確保題目適合情境指示的教育環境
+9. **強制性**：如果詢問程式碼輸出、行為或分析，請在題目中包含完整的程式碼
+
+回應格式：
+僅返回包裹在 \`\`\`json 程式碼圍欄中的 JSON 物件：
+- question: 字串（帶有 Markdown 格式，需要時包含程式碼區塊）
+- options: 4 個字串的陣列（帶有 Markdown 格式）
+- correctAnswer: 數字（0-3）
+- explanation: 字串（帶有 Markdown 格式的詳細解釋，包含教學指導）
+- difficulty: 字串（"{difficulty}"）
+
+範例格式：
+\`\`\`json
+{
+  "question": "**以下 Python 程式碼的輸出是什麼？**\\n\\n\`\`\`python\\nfor i in range(3):\\n    print(i * 2)\\n\`\`\`",
+  "options": ["0\\n2\\n4", "1\\n2\\n3", "0\\n1\\n2", "2\\n4\\n6"],
+  "correctAnswer": 0,
+  "explanation": "**解釋：** 程式碼遍歷 range(3)，它給出值 0、1、2。每個值乘以 2 並打印，結果為 0、2、4。\\n\\n**教學重點：** 此題測試學生對迴圈和基本運算的理解。",
+  "difficulty": "{difficulty}"
+}
 \`\`\``
     }
   },
@@ -218,7 +301,8 @@ Formato de exemplo para questões não-código:
     variables: ['contextsList', 'instructionsList', 'difficulty'],
     description: {
       'en-US': 'Generate open-ended dissertative questions',
-      'pt-BR': 'Gerar questões dissertativas abertas'
+      'pt-BR': 'Gerar questões dissertativas abertas',
+      'zh-TW': '生成開放式申論題'
     },
     content: {
       'en-US': `You are an expert educational content creator. Your task is to generate dissertative questions that align with the specific academic content, level, and scope defined by the study contexts.

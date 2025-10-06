@@ -1,4 +1,4 @@
-export type Language = 'en-US' | 'pt-BR';
+export type Language = 'en-US' | 'pt-BR' | 'zh-TW';
 
 export interface LanguageSettings {
   language: Language;

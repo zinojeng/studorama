@@ -1,11 +1,13 @@
 import { Language, Translations } from '../../../types';
 import { enUS } from './en-US';
 import { ptBR } from './pt-BR';
+import { zhTW } from './zh-TW';
 
 // Map of all available translations
 const translationsMap: Record<Language, Translations> = {
   'en-US': enUS,
-  'pt-BR': ptBR
+  'pt-BR': ptBR,
+  'zh-TW': zhTW
 };
 
 /**
