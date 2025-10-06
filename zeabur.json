@@ -1,0 +1,17 @@
+{
+  "name": "studorama-teacher",
+  "build": {
+    "type": "static",
+    "buildCommand": "npm install && npm run build",
+    "outputDirectory": "dist"
+  },
+  "env": {
+    "NODE_ENV": "production"
+  },
+  "runtime": {
+    "static": {
+      "spa": true,
+      "fallback": "index.html"
+    }
+  }
+}
